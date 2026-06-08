@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abat KZ Сервис — Свежие фрукты и овощи с доставкой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g-dark:#0f2614;
+  --g-mid:#1e4d26;
+  --g-bright:#2e7d35;
+  --g-accent:#4aab52;
+  --g-light:#7dba5f;
+  --cream:#f7f3ea;
+  --cream-2:#ede7d7;
+  --orange:#e8722a;
+  --orange-l:#f5a35e;
+  --text:#0f2614;
+  --text-m:#2d5233;
+  --text-s:#5a8060;
+  --white:#ffffff;
+  --r-s:10px;--r-m:18px;--r-l:28px;--r-xl:100px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(247,243,234,0.93);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(30,77,38,0.1);
+  padding:0 clamp(1.25rem,5vw,4rem);
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:900;color:var(--g-dark);letter-spacing:-0.5px}
+.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-m);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--g-dark)}
+.nav-cta{
+  background:var(--g-mid);color:var(--white);border:none;border-radius:var(--r-xl);
+  padding:10px 22px;font-family:'Golos Text',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:background .2s,transform .15s;display:inline-block;
+}
+.nav-cta:hover{background:var(--g-dark);transform:translateY(-1px)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--g-dark);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:80px clamp(1.5rem,5vw,4rem) 60px;
+  gap:40px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,171,82,.12) 0%,transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,114,42,.08) 0%,transparent 70%);
+  bottom:-80px;left:20%;pointer-events:none;
+}
+.hero-left{position:relative;z-index:1}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(125,186,95,.15);
+  border:1px solid rgba(125,186,95,.25);
+  border-radius:var(--r-xl);
+  padding:6px 16px;font-size:12px;font-weight:600;
+  color:var(--g-light);letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:28px;
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--g-light);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(38px,5.5vw,68px);
+  font-weight:900;line-height:1.0;
+  color:var(--white);margin-bottom:20px;letter-spacing:-1.5px;
+}
+.hero h1 em{font-style:normal;color:var(--g-light)}
+.hero h1 strong{font-style:normal;color:var(--orange-l)}
+.hero-sub{
+  font-size:clamp(15px,1.6vw,17px);
+  color:rgba(247,243,234,.65);
+  max-width:460px;margin-bottom:36px;line-height:1.7;
+}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.hbadge{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r-xl);
+  padding:8px 14px;font-size:13px;font-weight:500;
+  color:rgba(247,243,234,.8);
+  display:flex;align-items:center;gap:6px;
+}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{
+  background:var(--orange);color:var(--white);border:none;border-radius:var(--r-xl);
+  padding:15px 30px;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:background .2s,transform .15s;display:inline-block;
+}
+.btn-p:hover{background:#c95e1e;transform:translateY(-2px)}
+.btn-o{
+  background:transparent;color:rgba(247,243,234,.8);
+  border:1.5px solid rgba(247,243,234,.25);border-radius:var(--r-xl);
+  padding:15px 30px;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:500;
+  cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-o:hover{border-color:rgba(247,243,234,.6);color:var(--white)}
+
+/* HERO RIGHT */
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px}
+.hero-stat-big{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-l);
+  padding:28px 32px;
+  display:flex;align-items:center;gap:20px;
+}
+.hsb-icon{font-size:38px;line-height:1}
+.hsb-num{
+  font-family:'Unbounded',sans-serif;
+  font-size:36px;font-weight:900;
+  color:var(--g-light);line-height:1;
+}
+.hsb-label{font-size:13px;color:rgba(247,243,234,.5);margin-top:4px}
+.hero-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero-stat-sm{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r-m);
+  padding:20px 22px;
+}
+.hsm-num{
+  font-family:'Unbounded',sans-serif;
+  font-size:26px;font-weight:900;color:var(--orange-l);line-height:1;
+}
+.hsm-label{font-size:12px;color:rgba(247,243,234,.45);margin-top:6px;line-height:1.4}
+.hero-origins{
+  background:rgba(74,171,82,.1);
+  border:1px solid rgba(74,171,82,.2);
+  border-radius:var(--r-m);
+  padding:20px 24px;
+}
+.ho-title{font-size:12px;font-weight:600;color:var(--g-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.ho-flags{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ho-flag{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.06);
+  border-radius:var(--r-xl);padding:6px 12px;
+  font-size:13px;color:rgba(247,243,234,.75);font-weight:500;
+}
+.ho-flag span{font-size:20px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:90px}
+  .hero-right{margin-top:16px}
+  .hero-stat-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){
+  .hero-ctas{flex-direction:column}
+  .btn-p,.btn-o{text-align:center}
+  .hero-stat-row{grid-template-columns:1fr 1fr}
+}
+
+/* SECTION BASE */
+.s{padding:clamp(70px,9vw,110px) clamp(1.5rem,5vw,4rem)}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g-bright);margin-bottom:10px}
+.s-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(26px,4vw,44px);font-weight:900;
+  color:var(--g-dark);line-height:1.1;letter-spacing:-.5px;margin-bottom:14px;
+}
+.s-sub{font-size:16px;color:var(--text-m);max-width:540px;line-height:1.7;margin-bottom:52px}
+
+/* ADVANTAGES */
+.adv-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.adv-card{
+  background:var(--white);border-radius:var(--r-l);
+  padding:32px 28px;border:1px solid rgba(30,77,38,.08);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.adv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--g-accent),var(--g-light));
+  opacity:0;transition:opacity .25s;
+}
+.adv-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(15,38,20,.1)}
+.adv-card:hover::before{opacity:1}
+.adv-icon{
+  width:54px;height:54px;background:var(--cream);border-radius:var(--r-m);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:20px;
+}
+.adv-card h3{
+  font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;
+  color:var(--g-dark);margin-bottom:10px;line-height:1.3;
+}
+.adv-card p{font-size:14px;color:var(--text-m);line-height:1.65}
+
+/* TICKER */
+.ticker-wrap{
+  background:var(--g-bright);
+  padding:16px 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.ticker-inner{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 30s linear infinite;
+}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0 32px;font-size:14px;font-weight:600;
+  color:rgba(255,255,255,.85);
+}
+.ticker-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}
+
+/* CATALOG */
+.cat-s{background:var(--g-dark);padding:clamp(70px,9vw,110px) clamp(1.5rem,5vw,4rem)}
+.cat-s .s-label{color:var(--g-light)}
+.cat-s .s-title{color:var(--white)}
+.cat-s .s-sub{color:rgba(247,243,234,.6)}
+.cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.fb{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r-xl);padding:8px 18px;
+  font-family:'Golos Text',sans-serif;font-size:13px;font-weight:500;
+  color:rgba(247,243,234,.65);cursor:pointer;transition:all .2s;
+}
+.fb:hover,.fb.on{background:var(--g-accent);border-color:var(--g-accent);color:var(--white)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.pc{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r-m);padding:20px 18px;
+  transition:background .2s,transform .2s;cursor:default;
+}
+.pc:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.pc-emoji{font-size:30px;margin-bottom:10px;display:block}
+.pc-name{font-size:13px;font-weight:600;color:rgba(247,243,234,.88);margin-bottom:4px;line-height:1.35}
+.pc-sub{font-size:11px;color:rgba(247,243,234,.38);margin-bottom:10px}
+.pc-price{
+  font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;color:var(--g-light);
+}
+.pc-unit{font-size:10px;font-weight:400;color:rgba(247,243,234,.35)}
+.cat-note{
+  margin-top:24px;padding:16px 20px;
+  background:rgba(232,114,42,.1);border:1px solid rgba(232,114,42,.22);
+  border-radius:var(--r-m);font-size:14px;color:rgba(247,243,234,.65);
+}
+.cat-note strong{color:var(--orange-l)}
+
+/* STEPS */
+.steps-s{background:var(--cream-2)}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:2px;
+  background:rgba(30,77,38,.07);
+  border-radius:var(--r-l);overflow:hidden;
+}
+.step{
+  background:var(--white);padding:36px 28px;
+  position:relative;
+}
+.step-num{
+  width:48px;height:48px;background:var(--g-mid);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;
+  color:var(--white);margin-bottom:20px;
+}
+.step-final .step-num{background:var(--orange)}
+.step h3{
+  font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;
+  color:var(--g-dark);margin-bottom:10px;line-height:1.3;
+}
+.step p{font-size:14px;color:var(--text-m);line-height:1.6}
+.step-arrow{
+  position:absolute;right:-12px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;background:var(--g-accent);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;z-index:2;color:white;
+}
+.step:last-child .step-arrow{display:none}
+
+/* GEOGRAPHY */
+.geo-s{background:var(--cream)}
+.geo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.geo-card{
+  background:var(--white);
+  border:1px solid rgba(30,77,38,.09);
+  border-radius:var(--r-l);
+  padding:32px 26px;
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.geo-card:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(15,38,20,.1)}
+.geo-card-accent{
+  position:absolute;bottom:0;left:0;right:0;height:4px;
+}
+.geo-card:nth-child(1) .geo-card-accent{background:linear-gradient(90deg,#e30a17,#ffffff,#e30a17)}
+.geo-card:nth-child(2) .geo-card-accent{background:linear-gradient(90deg,#c1272d,#006233)}
+.geo-card:nth-child(3) .geo-card-accent{background:linear-gradient(90deg,#1eb53a,#ffffff,#1eb53a)}
+.geo-card:nth-child(4) .geo-card-accent{background:linear-gradient(90deg,#00AFCA,#FFFF00)}
+.geo-flag-big{font-size:52px;margin-bottom:16px;display:block;line-height:1}
+.geo-country{
+  font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;
+  color:var(--g-dark);margin-bottom:8px;
+}
+.geo-desc{font-size:13px;color:var(--text-s);line-height:1.55;margin-bottom:14px}
+.geo-badge{
+  display:inline-block;background:var(--cream);
+  border-radius:var(--r-xl);padding:5px 13px;
+  font-size:11px;font-weight:700;color:var(--g-mid);
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.geo-badge.new{background:rgba(232,114,42,.12);color:var(--orange)}
+.geo-products{
+  margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;
+}
+.geo-tag{
+  background:var(--cream);border-radius:var(--r-xl);
+  padding:4px 10px;font-size:11px;color:var(--text-m);
+}
+
+/* FORM */
+.form-s{
+  background:var(--g-dark);
+  padding:clamp(70px,9vw,110px) clamp(1.5rem,5vw,4rem);
+  position:relative;overflow:hidden;
+}
+.form-s::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(46,125,53,.14) 0%,transparent 65%);
+  pointer-events:none;
+}
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:72px;
+  max-width:1040px;position:relative;z-index:1;
+}
+@media(max-width:800px){.form-grid{grid-template-columns:1fr;gap:44px}}
+.fl .s-label{color:var(--g-light)}
+.fl .s-title{color:var(--white);margin-bottom:24px}
+.promise-list{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.pl-item{display:flex;align-items:flex-start;gap:12px}
+.pl-dot{
+  width:22px;height:22px;min-width:22px;border-radius:50%;
+  background:rgba(74,171,82,.2);border:1px solid rgba(74,171,82,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--g-light);margin-top:1px;
+}
+.pl-text{font-size:15px;color:rgba(247,243,234,.7);line-height:1.55}
+
+.form-box{
+  background:rgba(255,255,255,.065);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-l);padding:38px 34px;
+}
+.form-title{
+  font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;
+  color:var(--white);margin-bottom:28px;
+}
+.fg{margin-bottom:16px}
+.fg label{
+  display:block;font-size:12px;font-weight:700;
+  color:rgba(247,243,234,.5);margin-bottom:7px;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.fg input,.fg textarea{
+  width:100%;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r-s);
+  padding:13px 16px;
+  font-family:'Golos Text',sans-serif;font-size:14px;color:var(--white);
+  transition:border-color .2s,background .2s;outline:none;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.22)}
+.fg input:focus,.fg textarea:focus{border-color:var(--g-accent);background:rgba(255,255,255,.1)}
+.fg textarea{resize:vertical;min-height:88px}
+.form-btn{
+  width:100%;background:var(--orange);color:var(--white);
+  border:none;border-radius:var(--r-xl);
+  padding:16px;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:background .2s,transform .15s;margin-top:8px;
+}
+.form-btn:hover{background:#c95e1e;transform:translateY(-1px)}
+.form-btn:disabled{background:rgba(255,255,255,.18);cursor:not-allowed;transform:none}
+.form-legal{font-size:11px;color:rgba(247,243,234,.3);margin-top:12px;text-align:center;line-height:1.5}
+.form-ok{display:none;text-align:center;padding:40px 20px}
+.form-ok-icon{font-size:60px;margin-bottom:14px;display:block}
+.form-ok-title{font-family:'Unbounded',sans-serif;font-size:19px;font-weight:700;color:var(--white);margin-bottom:10px}
+.form-ok-text{font-size:14px;color:rgba(247,243,234,.6);line-height:1.65}
+
+/* FOOTER */
+footer{
+  background:#091810;
+  padding:48px clamp(1.5rem,5vw,4rem) 32px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.foot-top{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;
+  margin-bottom:40px;
+  padding-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+@media(max-width:700px){.foot-top{grid-template-columns:1fr}}
+.foot-logo{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;color:var(--white);margin-bottom:10px}
+.foot-logo span{color:var(--orange)}
+.foot-tagline{font-size:13px;color:rgba(247,243,234,.4);line-height:1.6;max-width:220px}
+.foot-col-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(247,243,234,.4);margin-bottom:14px}
+.foot-links{display:flex;flex-direction:column;gap:8px}
+.foot-links a{font-size:14px;color:rgba(247,243,234,.55);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--white)}
+.foot-contact{font-size:14px;color:rgba(247,243,234,.55);margin-bottom:8px;display:block}
+.foot-copy{font-size:12px;color:rgba(247,243,234,.25);text-align:center}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--g-mid);color:var(--white);
+  padding:14px 20px;border-radius:var(--r-m);
+  font-size:14px;font-weight:500;
+  box-shadow:0 8px 32px rgba(0,0,0,.25);
+  transform:translateY(80px);opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  max-width:300px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* SCROLL ANIM */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Abat<span>KZ</span></div>
+  <div class="nav-links">
+    <a href="#advantages">Преимущества</a>
+    <a href="#catalog">Цены</a>
+    <a href="#geo">Поставщики</a>
+    <a href="#order">Заявка</a>
+  </div>
+  <a href="#order" class="nav-cta">Оставить заявку</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><div class="pulse"></div>Прямые поставки · Астана</div>
+    <h1>Свежие<br><em>фрукты</em> и<br><strong>овощи</strong><br>для вашего<br>магазина</h1>
+    <p class="hero-sub">Доставляем напрямую от поставщиков из Турции, Марокко, Узбекистана и местного рынка — прямо до вашей двери.</p>
+    <div class="hero-badges">
+      <div class="hbadge">🚚 Доставка день в день</div>
+      <div class="hbadge">✅ Свежий товар</div>
+      <div class="hbadge">💸 Без посредников</div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#order" class="btn-p">Оформить заявку</a>
+      <a href="#catalog" class="btn-o">Смотреть цены</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stat-big reveal">
+      <div class="hsb-icon">🚚</div>
+      <div>
+        <div class="hsb-num">0 ₸</div>
+        <div class="hsb-label">Бесплатная доставка день в день</div>
+      </div>
+    </div>
+    <div class="hero-stat-row reveal">
+      <div class="hero-stat-sm">
+        <div class="hsm-num">≈50</div>
+        <div class="hsm-label">Позиций в ассортименте</div>
+      </div>
+      <div class="hero-stat-sm">
+        <div class="hsm-num">4</div>
+        <div class="hsm-label">Страны-поставщика</div>
+      </div>
+    </div>
+    <div class="hero-origins reveal">
+      <div class="ho-title">Откуда везём</div>
+      <div class="ho-flags">
+        <div class="ho-flag"><span>🇹🇷</span>Турция</div>
+        <div class="ho-flag"><span>🇲🇦</span>Марокко</div>
+        <div class="ho-flag"><span>🇺🇿</span>Узбекистан</div>
+        <div class="ho-flag"><span>🇰🇿</span>Казахстан</div>
+      </div>
+    </div>
+    <div class="hero-stat-big reveal" style="background:rgba(232,114,42,.1);border-color:rgba(232,114,42,.2)">
+      <div class="hsb-icon">⚡</div>
+      <div>
+        <div class="hsb-num" style="color:var(--orange-l)">Завтра</div>
+        <div class="hsb-label">Готовы привезти первую партию</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- ADVANTAGES -->
+<section class="s" id="advantages">
+  <div class="s-label reveal">Почему выбирают нас</div>
+  <h2 class="s-title reveal">Работаем так,<br>как удобно вам</h2>
+  <p class="s-sub reveal">Без сложных договоров и предоплат — просто отправьте заявку и получите первую поставку уже завтра.</p>
+  <div class="adv-wrap">
+    <div class="adv-card reveal"><div class="adv-icon">🌱</div><h3>Свежий товар каждый день</h3><p>Закупаем товар непосредственно перед поставкой. Никаких залежалых остатков — только то, что сорвали вчера.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">🚚</div><h3>Бесплатная доставка день в день</h3><p>Развозим по районам Астаны в удобное для вас время. Никаких доплат за доставку — она уже включена в цену.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">💸</div><h3>Цены без посредников</h3><p>Прямые контракты с фермерами. Вы платите честную закупочную цену без накруток дистрибьюторов.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">🌍</div><h3>Широкая география</h3><p>Турция, Марокко, Узбекистан и местные хозяйства — лучшее из каждого региона в одной поставке.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">🤝</div><h3>Личный менеджер</h3><p>За вами закрепляется отдельный менеджер, который знает ваши потребности и координирует каждую поставку.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">⚡</div><h3>Первая поставка завтра</h3><p>Оставьте заявку сегодня — согласуем список и привезём товар уже на следующий день. Без ожидания.</p></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="cat-s" id="catalog">
+  <div class="s-label reveal">Актуальные цены</div>
+  <h2 class="s-title reveal">Прайс-лист</h2>
+  <p class="s-sub reveal">Цены указаны за килограмм. Обновляются ежедневно в зависимости от сезона и рынка.</p>
+  <div class="cat-filters reveal">
+    <button class="fb on" onclick="filterP('all',this)">Все позиции</button>
+    <button class="fb" onclick="filterP('veg',this)">🥕 Овощи</button>
+    <button class="fb" onclick="filterP('fruit',this)">🍎 Фрукты</button>
+    <button class="fb" onclick="filterP('green',this)">🌿 Зелень</button>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+  <div class="cat-note reveal">
+    <strong>💡 Оптовые условия:</strong> При заказе от 50 кг — индивидуальная скидка. Уточняйте у менеджера при оформлении заявки.
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="s steps-s" id="how">
+  <div class="s-label reveal">Как это работает</div>
+  <h2 class="s-title reveal">Три шага<br>до первой поставки</h2>
+  <p class="s-sub reveal">Максимально просто — заявка через WhatsApp, и мы берём всё на себя.</p>
+  <div class="steps-grid reveal">
+    <div class="step">
+      <div class="step-arrow">→</div>
+      <div class="step-num">1</div>
+      <h3>Отправьте заявку</h3>
+      <p>Название магазина, точный адрес со ссылкой 2GIS и номер WhatsApp — больше ничего не нужно.</p>
+    </div>
+    <div class="step">
+      <div class="step-arrow">→</div>
+      <div class="step-num">2</div>
+      <h3>Закрепляем менеджера</h3>
+      <p>В течение часа с вами свяжется персональный менеджер — обсудит ассортимент и объёмы первой поставки.</p>
+    </div>
+    <div class="step">
+      <div class="step-arrow">→</div>
+      <div class="step-num">3</div>
+      <h3>Привозим товар</h3>
+      <p>Первая поставка — уже завтра. Свежие фрукты и овощи прямо до вашего магазина в удобное время.</p>
+    </div>
+    <div class="step step-final">
+      <div class="step-num">🔄</div>
+      <h3>Регулярные поставки</h3>
+      <p>Настраиваем удобный график: ежедневно или несколько раз в неделю — как вам нужно.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GEO -->
+<section class="s geo-s" id="geo">
+  <div class="s-label reveal">Откуда привозим</div>
+  <h2 class="s-title reveal">Прямые поставки<br>из 4 регионов</h2>
+  <p class="s-sub reveal">Выбираем лучшие позиции от каждого поставщика — климат определяет качество.</p>
+  <div class="geo-grid">
+    <div class="geo-card reveal">
+      <span class="geo-flag-big">🇹🇷</span>
+      <div class="geo-country">Турция</div>
+      <div class="geo-desc">Солнечный климат и развитые тепличные хозяйства — основной источник круглогодичных овощей</div>
+      <span class="geo-badge new">Прямой контракт</span>
+      <div class="geo-products">
+        <span class="geo-tag">Томаты</span><span class="geo-tag">Перцы</span><span class="geo-tag">Огурцы</span><span class="geo-tag">Баклажан</span>
+      </div>
+      <div class="geo-card-accent"></div>
+    </div>
+    <div class="geo-card reveal">
+      <span class="geo-flag-big">🇲🇦</span>
+      <div class="geo-country">Марокко</div>
+      <div class="geo-desc">Ранние урожаи и богатые цитрусовые сады — уникальные позиции, которых нет у конкурентов</div>
+      <span class="geo-badge new">В развитии</span>
+      <div class="geo-products">
+        <span class="geo-tag">Цитрусовые</span><span class="geo-tag">Ранние томаты</span><span class="geo-tag">Авокадо</span>
+      </div>
+      <div class="geo-card-accent"></div>
+    </div>
+    <div class="geo-card reveal">
+      <span class="geo-flag-big">🇺🇿</span>
+      <div class="geo-country">Узбекистан</div>
+      <div class="geo-desc">Сезонные фрукты с богатым вкусом — персики, сливы и виноград прямо с узбекских садов</div>
+      <span class="geo-badge">Активно</span>
+      <div class="geo-products">
+        <span class="geo-tag">Персики</span><span class="geo-tag">Сливы</span><span class="geo-tag">Чеснок</span><span class="geo-tag">Зелень</span>
+      </div>
+      <div class="geo-card-accent"></div>
+    </div>
+    <div class="geo-card reveal">
+      <span class="geo-flag-big">🇰🇿</span>
+      <div class="geo-country">Казахстан</div>
+      <div class="geo-desc">Местные фермерские хозяйства — основа стабильных поставок самых популярных овощей</div>
+      <span class="geo-badge">Основной</span>
+      <div class="geo-products">
+        <span class="geo-tag">Картофель</span><span class="geo-tag">Лук</span><span class="geo-tag">Морковь</span><span class="geo-tag">Капуста</span>
+      </div>
+      <div class="geo-card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-s" id="order">
+  <div class="form-grid">
+    <div class="fl">
+      <div class="s-label reveal">Оформить заявку</div>
+      <h2 class="s-title reveal">Готовы привезти<br>первую партию<br>уже завтра</h2>
+      <div class="promise-list reveal">
+        <div class="pl-item"><div class="pl-dot">✓</div><div class="pl-text">Ответим в течение часа в рабочее время</div></div>
+        <div class="pl-item"><div class="pl-dot">✓</div><div class="pl-text">Закрепим персонального менеджера</div></div>
+        <div class="pl-item"><div class="pl-dot">✓</div><div class="pl-text">Согласуем ассортимент и объёмы под ваши потребности</div></div>
+        <div class="pl-item"><div class="pl-dot">✓</div><div class="pl-text">Первая поставка без предоплаты</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="form-box reveal">
+        <div id="formArea">
+          <div class="form-title">Оставить заявку</div>
+          <form id="leadForm" onsubmit="handleSubmit(event)">
+            <div class="fg"><label for="sn">Название магазина *</label><input type="text" id="sn" placeholder="Например: Магазин «Алма»" required></div>
+            <div class="fg"><label for="addr">Точный адрес *</label><input type="text" id="addr" placeholder="Улица, дом, район" required></div>
+            <div class="fg"><label for="gis">Ссылка 2GIS</label><input type="text" id="gis" placeholder="https://2gis.kz/..."></div>
+            <div class="fg"><label for="ph">Номер WhatsApp *</label><input type="tel" id="ph" placeholder="+7 (777) 000-00-00" required></div>
+            <div class="fg"><label for="cm">Что интересует</label><textarea id="cm" placeholder="Например: нужны помидоры, огурцы, зелень — 3–4 раза в неделю"></textarea></div>
+            <button type="submit" class="form-btn" id="submitBtn">Отправить заявку 🚚</button>
+            <p class="form-legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+          </form>
+        </div>
+        <div class="form-ok" id="formOk">
+          <span class="form-ok-icon">🎉</span>
+          <div class="form-ok-title">Заявка отправлена!</div>
+          <p class="form-ok-text">Наш менеджер свяжется с вами в ближайший час и согласует первую поставку. Добро пожаловать в семью Abat KZ!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo">Abat<span>KZ</span> Сервис</div>
+      <div class="foot-tagline">Свежие фрукты и овощи с доставкой день в день по Астане</div>
+    </div>
+    <div>
+      <div class="foot-col-title">Навигация</div>
+      <div class="foot-links">
+        <a href="#advantages">Преимущества</a>
+        <a href="#catalog">Прайс-лист</a>
+        <a href="#how">Как это работает</a>
+        <a href="#geo">Поставщики</a>
+        <a href="#order">Оставить заявку</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col-title">Контакты</div>
+      <span class="foot-contact">📞 Уточняется</span>
+      <span class="foot-contact">💬 WhatsApp: уточняется</span>
+      <span class="foot-contact">📍 Астана, Казахстан</span>
+      <span class="foot-contact" style="margin-top:8px">ТОО «Абат КЗ Сервис»</span>
+    </div>
+  </div>
+  <div class="foot-copy">© 2025 Abat KZ Сервис. Все права защищены.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const prods=[
+  {n:'Картофель',e:'🥔',p:220,u:'кг',c:'veg'},
+  {n:'Лук',e:'🧅',p:150,u:'кг',c:'veg'},
+  {n:'Свёкла',e:'🫓',p:260,u:'кг',c:'veg'},
+  {n:'Морковь',e:'🥕',p:330,u:'кг',c:'veg'},
+  {n:'Чеснок сухой',e:'🧄',p:1000,u:'кг',c:'veg'},
+  {n:'Чеснок свежий',e:'🧄',p:800,u:'кг',c:'veg'},
+  {n:'Капуста',e:'🥬',p:120,u:'кг',c:'veg'},
+  {n:'Тыква',e:'🎃',p:700,u:'кг',c:'veg'},
+  {n:'Перец красный',e:'🌶️',p:3200,u:'кг',c:'veg'},
+  {n:'Помидор «Ветка»',e:'🍅',p:700,u:'кг',c:'veg'},
+  {n:'Помидор Сарыагаш',e:'🍅',p:750,u:'кг',c:'veg'},
+  {n:'Помидор «Роз. Ташкент»',e:'🍅',p:900,u:'кг',c:'veg'},
+  {n:'Огурец «Миринда»',e:'🥒',p:550,u:'кг',c:'veg'},
+  {n:'Огурец «Рава»',e:'🥒',p:700,u:'кг',c:'veg'},
+  {n:'Кабачки',e:'🥬',p:800,u:'кг',c:'veg'},
+  {n:'Баклажан',e:'🍆',p:1000,u:'кг',c:'veg'},
+  {n:'Редис',e:'🌸',p:400,u:'кг',c:'veg'},
+  {n:'Грибы',e:'🍄',p:2300,u:'кг',c:'veg'},
+  {n:'Перец «Светофор»',e:'🫑',p:1200,u:'кг',c:'veg'},
+  {n:'Перец «Ласточка»',e:'🫑',p:1200,u:'кг',c:'veg'},
+  {n:'Банан',e:'🍌',p:800,u:'кг',c:'fruit'},
+  {n:'Киви',e:'🥝',p:850,u:'упак.',c:'fruit'},
+  {n:'Лимон',e:'🍋',p:1500,u:'кг',c:'fruit'},
+  {n:'Апельсин',e:'🍊',p:800,u:'кг',c:'fruit'},
+  {n:'Яблоко «Сары Польша»',e:'🍎',p:850,u:'кг',c:'fruit'},
+  {n:'Яблоко «Семеренко»',e:'🍏',p:850,u:'кг',c:'fruit'},
+  {n:'Яблоко «Белый налив»',e:'🍏',p:850,u:'кг',c:'fruit'},
+  {n:'Яблоко «Рич»',e:'🍎',p:900,u:'кг',c:'fruit'},
+  {n:'Слива',e:'🫐',p:1500,u:'кг',c:'fruit'},
+  {n:'Персик гладкий',e:'🍑',p:1100,u:'кг',c:'fruit'},
+  {n:'Персик мохнатый',e:'🍑',p:1800,u:'кг',c:'fruit'},
+  {n:'Петрушка',e:'🌿',p:1350,u:'кг',c:'green'},
+  {n:'Лук зелёный',e:'🌱',p:210,u:'кг',c:'green'},
+  {n:'Укроп',e:'🌿',p:1350,u:'кг',c:'green'},
+  {n:'Руккола',e:'🥗',p:1800,u:'кг',c:'green'},
+  {n:'Кинза',e:'🌿',p:200,u:'кг',c:'green'},
+  {n:'Мята',e:'🌿',p:2500,u:'кг',c:'green'},
+  {n:'Лист салата',e:'🥬',p:1400,u:'кг',c:'green'},
+  {n:'Брокколи',e:'🥦',p:1300,u:'кг',c:'green'},
+  {n:'Цветная капуста',e:'🥦',p:1100,u:'кг',c:'green'},
+];
+
+function renderProds(cat){
+  const g=document.getElementById('catGrid');
+  const list=cat==='all'?prods:prods.filter(p=>p.c===cat);
+  g.innerHTML=list.map(p=>`
+    <div class="pc">
+      <span class="pc-emoji">${p.e}</span>
+      <div class="pc-name">${p.n}</div>
+      <div class="pc-price">${p.p.toLocaleString('ru-KZ')} <span class="pc-unit">тг/${p.u}</span></div>
+    </div>`).join('');
+}
+function filterP(cat,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProds(cat);
+}
+renderProds('all');
+
+// TICKER
+const tickItems=['🥕 Морковь — 330 тг/кг','🍅 Помидоры — от 700 тг/кг','🥒 Огурцы — от 550 тг/кг','🧅 Лук — 150 тг/кг','🥔 Картофель — 220 тг/кг','🍎 Яблоки — от 850 тг/кг','🌶️ Перец красный — 3200 тг/кг','🍌 Банан — 800 тг/кг','🥦 Брокколи — 1300 тг/кг','🍋 Лимон — 1500 тг/кг','🧄 Чеснок — от 800 тг/кг','🍑 Персик — от 1100 тг/кг'];
+const ticker=document.getElementById('ticker');
+const html=tickItems.map(t=>`<span class="ticker-item">${t}<span class="ticker-dot"></span></span>`).join('');
+ticker.innerHTML=html+html;
+
+// FORM
+async function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;btn.textContent='Отправляем...';
+  const data={
+    shopName:document.getElementById('sn').value,
+    address:document.getElementById('addr').value,
+    gis:document.getElementById('gis').value,
+    phone:document.getElementById('ph').value,
+    comment:document.getElementById('cm').value,
+  };
+  // TODO: Заменить на реальный webhook amoCRM/n8n
+  // await fetch('YOUR_WEBHOOK_URL',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  setTimeout(()=>{
+    document.getElementById('formArea').style.display='none';
+    document.getElementById('formOk').style.display='block';
+    showToast('✅ Заявка успешно отправлена!');
+  },800);
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+// REVEAL
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>{
+  el.style.transitionDelay=Math.random()*.2+'s';
+  ro.observe(el);
+});
+</script>
+</body>
+</html>
